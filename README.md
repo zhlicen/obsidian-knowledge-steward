@@ -27,6 +27,35 @@ All knowledge remains in the user's vault. Plugins are optional, and structural 
 
 Capture and factual updates stay minimal. Incubation starts only when the user explicitly asks to expand, analyze, plan, or recommend.
 
+## Why this exists
+
+Most agent memory is trapped in chat history. Obsidian Helper turns scattered conversations into a user-owned knowledge lifecycle:
+
+```text
+Before:
+A useful idea, decision, or meeting note is buried in chat logs and quickly forgotten.
+
+After:
+Obsidian Helper captures the raw fact into the vault, helps review and organize it later, and only develops it into a PRD, technical design, ADR, roadmap, or report when the user explicitly asks.
+```
+
+The goal is not to make every note look smarter. The goal is to preserve facts first, then create derived knowledge assets when they are actually useful.
+
+## Recommended vault shape
+
+Obsidian Helper does not require a fixed folder structure and will not restructure an existing vault during initialization. For new vaults or users who want a simple starting point, this shape is recommended:
+
+```text
+00_Inbox/
+10_Knowledge/
+20_Projects/
+30_People/
+40_Assets/
+90_System/ObsidianHelper/
+```
+
+Treat this as a template, not a requirement. After initialization, directory mappings come from the vault's `skill-config.yaml`, and configured paths are authoritative.
+
 ## Working modes
 
 - **Personal**: a private knowledge base. Content is not sent outside the vault unless the user explicitly requests it.
@@ -163,6 +192,7 @@ The script only reads local environment and vault metadata. It does not install 
 - Graceful degradation: core capture and search continue without plugins.
 - Reversible organization: archive instead of delete and record structural changes.
 - Single writer: specialist roles may analyze in parallel, but formal mutations are coordinated.
+- Anti-AI pollution: preserve raw user input, do not inflate notes with generic summaries, and never rewrite original wording unless explicitly asked.
 - Portable runtime integration: reminders and automation use capabilities supplied by the host agent.
 
 This project is not affiliated with or endorsed by Obsidian, OpenAI, or OpenClaw.
