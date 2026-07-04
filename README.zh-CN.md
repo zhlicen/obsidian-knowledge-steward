@@ -27,6 +27,35 @@ Obsidian Helper 是一个面向个人和团队的可移植 [Agent Skill](https:/
 
 记录和事实更新保持最小化；只有用户明确要求展开、分析、规划或推荐时，才进入孵化阶段。
 
+## 为什么需要它
+
+大多数 Agent 记忆都困在聊天记录里。Obsidian Helper 把零散对话转成用户自己拥有的知识生命周期：
+
+```text
+Before：
+一个有价值的想法、决策或会议记录，被埋在聊天记录里，很快就被忘掉。
+
+After：
+Obsidian Helper 先把原始事实记录进 Vault，后续再帮助回顾和整理；只有用户明确要求时，才进一步沉淀成 PRD、技术方案、ADR、路线图或报告。
+```
+
+它的目标不是让每条笔记都显得更“聪明”，而是先保留事实，再在真正有价值的时候生成衍生知识资产。
+
+## 推荐 Vault 结构
+
+Obsidian Helper 不要求固定目录结构，也不会在初始化时重构已有 Vault。对于新 Vault，或希望从简单结构开始的用户，推荐使用：
+
+```text
+00_Inbox/
+10_Knowledge/
+20_Projects/
+30_People/
+40_Assets/
+90_System/ObsidianHelper/
+```
+
+这只是建议模板，不是强制要求。初始化完成后，目录映射以 Vault 中的 `skill-config.yaml` 为准。
+
 ## 使用模式
 
 - **Personal（个人）**：私人知识库。除非用户明确要求，否则内容不会离开 Vault。
@@ -163,6 +192,7 @@ python3 skills/obsidian-helper/scripts/check_environment.py --vault "/path/to/va
 - 优雅降级：没有插件时仍然可以完成核心记录和搜索。
 - 可逆整理：优先归档而不是删除，并记录结构变更。
 - 单一写入者：专家角色可以并行分析，但正式修改由 Obsidian Helper 统一协调。
+- 反 AI 污染：保留用户原始输入，不用通用 AI 总结膨胀笔记，除非用户明确要求，否则不改写原文。
 - 运行环境无关：提醒和自动化使用宿主 Agent 提供的能力。
 
 本项目与 Obsidian、OpenAI 和 OpenClaw 均不存在隶属或官方认可关系。
